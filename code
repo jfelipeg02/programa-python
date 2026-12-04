@@ -1,0 +1,34 @@
+# 1. Matriz vacía que se llenará por consola pidiendo los nombres y horas trabajadas de 4 recursos durante 5 días de la semana
+recursos = []
+dias = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"]
+
+print("--- REGISTRO DE HORAS SEMANALES ---")
+# Ciclo para pedir los datos de los 4 recursos exigidos
+for i in range(4):
+    nombre = input(f"\nIngrese el nombre del recurso {i + 1}: ")
+    fila = [nombre]  # Se inicia la fila con el nombre en la posición 0
+    
+    # Ciclo para pedir las horas de cada día de la semana
+    for dia in dias:
+        horas = float(input(f"  Horas trabajadas el {dia}: "))
+        fila.append(horas)
+        
+    recursos.append(fila)  # Agregamos la fila completa a la matriz
+
+# 2. Función que suma las horas y clasifica la jornada
+def evaluar_jornada(fila_recurso):
+    total_horas = sum(fila_recurso[1:])
+    
+    if total_horas > 40:
+        clasificacion = "Sobretiempo"
+    else:
+        clasificacion = "Horario estándar"
+        
+    return total_horas, clasificacion
+
+# 3. Salida: Recorrer la matriz y mostrar los resultados
+print("\n--- REPORTE DE JORNADA LABORAL ---")
+for recurso in recursos:
+    nombre = recurso[0]
+    horas, estado = evaluar_jornada(recurso)
+    print(f"Recurso: {nombre} | Total horas: {horas} | Clasificación: {estado}")
